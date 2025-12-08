@@ -1,0 +1,22 @@
+How to get number from box
+        JTextField testField = new JTextField();
+        testField.setBounds(1000,1000,25,25);
+
+        JButton submitButton = new JButton("Submit");
+        submitButton.setBounds(1100,1100,25,25);
+        submitButton.addActionListener(e -> {
+            String userInput = testField.getText();
+            System.out.println(userInput);
+        });
+        frame.add(testField);
+        frame.add(submitButton);
+
+Print solved sudoku Board
+        if (solveSudokuBoard(board, 0, 0)) {
+            for (int i = 0; i < board.length; i++) {
+                for (int j = 0; j < board[i].length; j++)
+                    System.out.print(board[i][j] + " ");
+                System.out.println();
+            }
+        }
+

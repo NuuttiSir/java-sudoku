@@ -1,6 +1,6 @@
-import javax.swing.JFrame;
+package org.javasudoku;
 
-class Main {
+public class Board {
     static boolean isSafe(int[][] board, int row, int col, int num) {
         for (int i = 0; i < 9; i++) {
             if (board[row][i] == num)
@@ -47,33 +47,5 @@ class Main {
 
     static void solveSudoku(int[][] board) {
         solveSudokuBoard(board, 0, 0);
-    }
-
-    public static void main(String[] args) {
-        int[][] board = {
-                { 7, 0, 0, 0, 0, 2, 0, 9, 4 },
-                { 0, 0, 0, 0, 0, 0, 6, 0, 0 },
-                { 5, 0, 0, 0, 8, 9, 0, 2, 0 },
-                { 4, 0, 0, 0, 0, 0, 0, 8, 7 },
-                { 2, 8, 0, 4, 7, 0, 5, 0, 0 },
-                { 0, 5, 0, 0, 0, 0, 0, 1, 0 },
-                { 0, 0, 0, 9, 5, 0, 0, 0, 8 },
-                { 0, 0, 0, 0, 0, 8, 9, 0, 1 },
-                { 0, 0, 0, 0, 0, 1, 0, 0, 0 }
-        };
-        JFrame frame = new JFrame();
-        frame.setSize(200, 200);
-        frame.setLayout(null);
-        frame.setVisible(true);
-
-        if (solveSudokuBoard(board, 0, 0)) {
-            for (int i = 0; i < board.length; i++) {
-                for (int j = 0; j < board[i].length; j++)
-                    System.out.print(board[i][j] + " ");
-                System.out.println();
-            }
-        } else {
-            System.out.println("No solution exists");
-        }
     }
 }
